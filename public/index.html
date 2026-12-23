@@ -3,24 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#17191B" />
     <meta
       name="description"
       content="Portfolio website of Bhavish Rai B — Robotics & Software Developer"
     />
     <title>Bhavish Rai B | Portfolio</title>
-
-    <!-- Tailwind CSS (optional if you’re using it in React build) -->
-    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
-
-    <!-- Favicon -->
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: Archivo; src: url(%PUBLIC_URL%/fonts/archivo.woff2) format('woff2'); font-weight: 640; font-stretch: 62% 125%; font-display: swap; }
+      @font-face { font-family: Atkinson; src: url(%PUBLIC_URL%/fonts/atkinson.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+      @font-face { font-family: Martian; src: url(%PUBLIC_URL%/fonts/martian-mono.woff2) format('woff2'); font-weight: 400 600; font-display: swap; }
+    </style>
+    <script>
+      // Full boot: home page, first visit in the session, motion allowed.
+      (function (d) {
+        window.__bootT0 = performance.now();
+        var s = null, m = null;
+        try { s = sessionStorage.getItem('bhavios-booted'); m = localStorage.getItem('bhavios-motion'); } catch (e) {}
+        var still = m ? m === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (location.pathname === '/' && !location.hash && !s && !still) d.classList.add('booting');
+        // Any input skips the boot, even before the app has loaded. The app takes over from here.
+        window.__earlySkip = function () {
+          if (window.__booted) return;
+          d.classList.remove('booting');
+          try { sessionStorage.setItem('bhavios-booted', '1'); } catch (e) {}
+        };
+        ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (n) { addEventListener(n, window.__earlySkip, { passive: true }); });
+      })(document.documentElement);
+    </script>
   </head>
 
-  <body class="bg-white text-gray-900">
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-
-    <!-- Your React app bundle will be inserted here by the build system -->
+  <body>
+    <div id="root">
+      <!-- Painted before the bundle arrives, then replaced by the app with the same markup. -->
+      <button type="button" class="btn skip shell-skip">Skip</button>
+      <main class="home"><section class="hero" id="home"><div class="bg"></div><div class="hero-copy">
+        <p class="role">Robotics engineer</p>
+        <h1><span>Bhavish</span> <span>Rai B</span></h1>
+        <div class="hero-more"><p class="lede">Programming and building robots that can operate effectively in complex and real world applications</p>
+        <p><a href="mailto:bhavishraib@gmail.com">bhavishraib@gmail.com</a></p></div>
+      </div></section></main>
+    </div>
+    <noscript>
+      <p>Bhavish Rai B, robotics engineer at IIT Gandhinagar. JavaScript is off, so only this summary is shown.</p>
+      <p>
+        <a href="mailto:bhavishraib@gmail.com">Email</a>,
+        <a href="https://github.com/braib">GitHub</a>,
+        <a href="https://www.linkedin.com/in/bhavish-rai-b-761421231/">LinkedIn</a>,
+        <a href="https://comuros.github.io">CoMuRoS</a>
+      </p>
+    </noscript>
   </body>
 </html>

@@ -1,45 +1,63 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
-import './App.css';
-import Header from './components/Header';
+import React, { useEffect, useLayoutEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
+import Header, { StatusPlate } from './components/Header';
 import Footer from './components/Footer';
+import RobotCanvas from './os/RobotCanvas';
 import Home from './pages/Home';
 import ProjectDetail from './pages/ProjectDetail';
+import { finishBoot } from './os/os';
+import { scrollToSection } from './lib/scroll';
 
-// Helper component that redirects to home and scrolls to a section
-const RedirectToSection = ({ sectionId }) => {
-  const navigate = useNavigate();
+/** /projects, /skills, /about and /contact stay valid addresses: they open the matching section. */
+const RedirectToSection = ({ id }) => <Navigate to={`/#${id}`} replace />;
 
-  useEffect(() => {
-    navigate('/', { replace: true });
-    setTimeout(() => {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        window.scrollTo({ top: element.offsetTop - 80, behavior: 'smooth' });
-      }
-    }, 100);
-  }, []);
-
+const ScrollManager = () => {
+  const { pathname, hash, key } = useLocation();
+  useLayoutEffect(() => {
+    if (pathname !== '/') {
+      finishBoot();
+      window.scrollTo(0, 0);
+      return undefined;
+    }
+    if (hash) {
+      const t = requestAnimationFrame(() => {
+        const y = hash === '#projects' && sessionStorage.getItem('home-scroll');
+        if (y) {
+          // coming back from a project: return to where the visitor was
+          sessionStorage.removeItem('home-scroll');
+          window.scrollTo({ top: +y, behavior: 'instant' });
+        } else scrollToSection(hash.slice(1));
+      });
+      return () => cancelAnimationFrame(t);
+    }
+    return undefined;
+  }, [pathname, hash, key]);
   return null;
 };
 
-function App() {
+const NotFound = () => {
+  useEffect(() => { finishBoot(); }, []);
   return (
-    <Router>
-      <div className="App bg-[#0a0a0a] min-h-screen">
-        <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/project/:slug" element={<ProjectDetail />} />
-          <Route path="/projects" element={<RedirectToSection sectionId="projects" />} />
-          <Route path="/skills" element={<RedirectToSection sectionId="skills" />} />
-          <Route path="/about" element={<RedirectToSection sectionId="about" />} />
-          <Route path="/contact" element={<RedirectToSection sectionId="contact" />} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+    <main id="main" className="module"><section className="module-head panel dark"><h1>Page not found</h1><p><Link className="btn" to="/">Go to the home page</Link></p></section></main>
   );
-}
+};
+
+const App = () => (
+  <Router>
+    <ScrollManager />
+    <RobotCanvas />
+    <Header />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/project/:slug" element={<ProjectDetail />} />
+      {['projects', 'skills', 'about', 'contact', 'research'].map((id) => (
+        <Route key={id} path={`/${id}`} element={<RedirectToSection id={id} />} />
+      ))}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+    <Footer />
+    <StatusPlate />
+  </Router>
+);
 
 export default App;

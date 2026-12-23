@@ -19,7 +19,7 @@ Currently a Program Assistant at IIT Gandhinagar, where I work with platforms li
 I care about robots that don't just simulate well, but deploy reliably.`,
   education: [
     {
-      degree: "Bachelor of Engineering in Robotics and Automation ",
+      degree: "Bachelor of Engineering in Robotics and Automation",
       institution: "Sahyadri College of Engineering and Management Adyar, Mangaluru",
       year: "2021-2025",
       marks: "CGPA: 8.31 / 10"
@@ -39,15 +39,15 @@ I care about robots that don't just simulate well, but deploy reliably.`,
   ],
   experience: [
     {
-      role: "Program Assistant - I ",
+      role: "Program Assistant - I",
       organization: "IIT Gandhinagar Robotics Lab",
-      location: 'Gannghinagar, Gujarat',
-      period: "2025 June -Present"
+      location: 'Gandhinagar, Gujarat',
+      period: "June 2025 - Present"
     },
     {
       role: "Robotics Research Intern",
       organization: "IIT Gandhinagar Robotics Lab",
-      location: 'Gannghinagar, Gujarat',
+      location: 'Gandhinagar, Gujarat',
       period: "January 2025 - May 2025"
     },
     {
@@ -140,7 +140,7 @@ Developed using ROS2 Humble with Python, simulated in Gazebo Classic and Ignitio
     details: {
       duration: "Jan 2025 - Present",
       team: "IIT Gandhinagar — Suraj Borate, Bhavish Rai B, Vipul Pardeshi, Madhu Vadali",
-      status: "Submitted to Autonomous Robots (ArXiv 2025); IROS 2025 Workshop accepted",
+      status: "Under review at Frontiers in Robotics and AI (ArXiv 2025); IROS 2025 Workshop accepted",
       tags: ["LLM", "Multi-Robot", "ROS2", "Event-Driven Replanning", "Human-Robot Collaboration"]
     }
   },
@@ -199,14 +199,13 @@ Fabricated 3 LeRobot arms. Performed data collection and finetuning of Nvidia GR
     
     links: [
       { type: "demo", url: "https://youtu.be/prKxY8W90FI", label: "Demo Video" },
-      { type: "demo", url: "https://youtu.be/eW0Lzo4yQyo", label: "VLA Demo" },
-      { type: "paper", url: "https://www.youtube.com/watch?v=dA2D3FWFkds", label: "ROSCON 2025 Talk" }
+      { type: "demo", url: "https://youtu.be/eW0Lzo4yQyo", label: "VLA Demo" }
     ],
     
     details: {
       duration: "2025",
       team: "IIT Gandhinagar",
-      status: "Completed — contribution to ROSCON 2025 talk and research publication (under preparation)",
+      status: "Completed — contribution to research publication (under preparation)",
       tags: ["HRI", "VLA", "GR00T", "Bimanual", "Social Robotics", "LLM"]
     }
   },
@@ -239,7 +238,7 @@ Designed a differential drive mobile robot in SolidWorks (full 2D and 3D) with a
 Built on ROS2 with dedicated nodes for image capture (/camera → /img), ML inference (/detect → /yolov5/detections), object following (/object_follower), and motor control (/cmd_vel → /move).
 
 ## Testing
-Tested in a real chicken farm at Beliyurukatte, Puttur. Plagarism and AI check passed (5% similarity, DrillBit).`,
+Tested in a real chicken farm at Beliyurukatte, Puttur. Plagiarism and AI check passed (5% similarity, DrillBit).`,
 
     category: ["AI/ML", "Embedded", "Vision"],
     tech: ["Python", "ROS2", "YOLOv5", "Raspberry Pi 5", "ESP32", "SolidWorks", "L298N", "OpenCV"],
@@ -512,7 +511,7 @@ export const publications = [
     id: 2,
     title: "LLM-Based Generalizable Hierarchical Task Planning and Execution for Heterogeneous Robot Teams with Event-Driven Replanning",
     authors: "Suraj Borate, Bhavish Rai B, Vipul Pardeshi and Madhu Vadali",
-    venue: "ArXiv",
+    venue: "ArXiv. Under review at Frontiers in Robotics and AI",
     year: 2025,
     link: "https://arxiv.org/pdf/2511.22354"
   },
@@ -539,11 +538,11 @@ export const talks = [
   {
     id: 1,
     title: "CoMuRoS: A ROS2 Based Package for LLM Driven Adaptive Collaborative Multi-Robot Systems",
-    event: "ROSCon India2025",
+    event: "ROSCon India 2025",
     speakers: "Suraj Borate, Bhavish Rai B, Vipul Pardeshi, Madhu Vadali",
     date: "December 2025",
-    // link: "https://www.youtube.com/watch?v=dA2D3FWFkds"
-    link: "https://youtu.be/CIL2l_JLuAo?si=oviCFe4jaKSHHEFs"
+    link: "https://youtu.be/CIL2l_JLuAo?si=oviCFe4jaKSHHEFs",
+    secondLink: "https://www.youtube.com/watch?v=dA2D3FWFkds" // same talk, filmed from the audience
   },
   // {
   //   id: 2,
