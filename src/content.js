@@ -1,5 +1,5 @@
-// Presentation copy for the redesign. Every statement comes from data.js or from the résumé.
-import { allProjects, skills } from './data';
+// Presentation copy. Every statement comes from data.js, the résumé, or the linked paper.
+import { allProjects } from './data';
 import photo from './assets/media/bhavish.webp';
 import poultryPhoto from './assets/media/poultry-robot.webp';
 
@@ -15,28 +15,15 @@ export const shortName = {
   'home-security-system': 'Home Security', 'helical-spring': 'Helical Spring',
   'farm-water-pump': 'Farm Water Pump', '3dof-robotic-arm': '3-DOF Arm',
 };
-export const bootNames = allProjects.map((p) => shortName[p.slug]);
+export const projectOf = (slug) => allProjects.find((p) => p.slug === slug);
+export const youTubeId = (url) => (url.match(/(?:youtu\.be\/|shorts\/|v=|embed\/)([\w-]{11})/) || [])[1] || null;
 
-/** Robot pose while a project module is open. */
-export const modulePose = {
-  comuros: 'tall', tutorbot: 'curious', 'poultry-patrol-robot': 'sniff', 'home-security-system': 'tall',
-  'helical-spring': 'low', 'farm-water-pump': 'sniff', '3dof-robotic-arm': 'bow',
-};
-
-const names = (k) => skills[k].map((s) => s.name);
-/** Each skill group is attached to the part of the robot it relates to. side: label column. */
-export const parts = [
-  { id: 'head', side: -1, part: 'Sensor head', group: 'Perception', items: ['OpenCV', 'YOLOv5', 'OwlViT'], note: 'Used in Poultry Patrol, Home Security and CoMuRoS' },
-  { id: 'harness', side: -1, part: 'Wiring harness', group: 'Robotics', items: names('ROBOTICS'), note: 'What connects everything else' },
-  { id: 'compute', side: -1, part: 'Compute', group: 'Programming', items: names('PROGRAMMING') },
-  { id: 'hips', side: -1, part: 'Hip actuators', group: 'Control', items: names('CONTROL') },
-  { id: 'feet', side: -1, part: 'Foot pads', group: 'Simulation', items: names('SIMULATION'), note: 'Where the model meets the floor' },
-  { id: 'shell', side: 1, part: 'Body shell', group: 'Hardware', items: names('HARDWARE') },
-  { id: 'boards', side: 1, part: 'Controller stack', group: 'Boards', items: names('BOARDS') },
-  { id: 'chassis', side: 1, part: 'Chassis', group: 'CAD and design', items: names('CAD & DESIGN') },
-  { id: 'battery', side: 1, part: 'Battery and service bay', group: 'Tools', items: names('TOOLS'), note: 'What keeps it running' },
-  { id: 'legs', side: 1, part: 'Legs', group: 'Platforms', items: names('PLATFORMS'), note: 'Robots I have worked with' },
-];
+/** Reads the "## Heading" sections of a project description. */
+export function sections(p) {
+  const parts = p.fullDescription.split(/\n?## /), out = { intro: parts[0].trim() };
+  parts.slice(1).forEach((s) => { const i = s.indexOf('\n'); out[s.slice(0, i).trim()] = s.slice(i + 1).trim(); });
+  return out;
+}
 
 export const cases = {
   comuros: {
@@ -59,8 +46,8 @@ export const cases = {
   'poultry-patrol-robot': {
     problem: 'Checking a poultry farm for disease by hand is labour-intensive and error-prone, and Salmonella or Coccidiosis can spread before anyone notices.',
     approach: 'A differential-drive robot patrols the shed, detects sick birds and droppings with YOLOv5, and marks the bird with a servo-actuated colour sprayer.',
-    role: 'Final-year project in a team of four, from SolidWorks design to a robot running on a farm.',
-    result: 'mAP@50 of about 0.9, tested in a real chicken farm at Beliyurukatte, Puttur.',
+    role: 'Final-year project in a team of four, from SolidWorks design to a robot running on my own farm.',
+    result: 'mAP@50 of about 0.9, tested on my own chicken farm at Beliyurukatte, Puttur.',
     bom: [
       ['Compute', 'Raspberry Pi 5, YOLOv5 on webcam video'],
       ['Sensing', 'ESP32, wireless telemetry'],
@@ -77,8 +64,12 @@ export const experienceNotes = {
   'Program Assistant - I': 'Across both roles at the lab: CoMuRoS, TutorBot, position control on the Unitree Go2, formation control on TurtleBot3, and pick and place on an X-arm with MoveIt.',
   'Research Intern': 'Robotic Puppy Dog project: prototyped the leg of a quadruped with servo motors.',
 };
+/** From the résumé. from/to are years with months as decimals; null when the résumé gives no date. */
 export const recognition = [
-  ['SAE AEROTHON 2024', 'All India Rank 22'],
-  ['Mattarme Robo Race', 'First place, autonomous robot racing'],
-  ['Team Challengers Club', 'Built team robots and mentored junior members, 2022 to 2025'],
+  { id: 'aerothon', title: 'SAE AEROTHON 2024', text: 'All India Rank 22 in a national-level aerospace competition.', from: 2024, when: '2024' },
+  { id: 'robo-race', title: 'Mattarme Robo Race', text: 'First place in an autonomous robot racing competition.', from: null, when: 'Date not listed' },
+  { id: 'challengers', title: 'Team Challengers Club', text: 'Contributed to team robotics projects while mentoring junior members.', from: 2022.1, to: 2025.05, when: 'February 2022 - January 2025' },
+  { id: 'aerophilia', title: 'Aerophilia 2023', text: 'Core team member for the techno-cultural fest.', from: 2023.95, when: 'December 2023' },
+  { id: 'ros2-course', title: 'ROS2 for Beginners, Level 1 and 3', text: 'Certificates in ROS2 fundamentals and advanced robotics.', from: 2024.3, to: 2024.65, when: 'April and August 2024' },
+  { id: 'opencv', title: 'OpenCV Bootcamp', text: 'Certificate in computer vision and image processing fundamentals.', from: 2024.37, when: 'May 2024' },
 ];

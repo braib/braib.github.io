@@ -1,63 +1,15 @@
-import React, { useEffect, useLayoutEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
-import Header, { StatusPlate } from './components/Header';
-import Footer from './components/Footer';
-import RobotCanvas from './os/RobotCanvas';
-import Home from './pages/Home';
-import ProjectDetail from './pages/ProjectDetail';
-import { finishBoot } from './os/os';
-import { scrollToSection } from './lib/scroll';
+import React, { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
-/** /projects, /skills, /about and /contact stay valid addresses: they open the matching section. */
-const RedirectToSection = ({ id }) => <Navigate to={`/#${id}`} replace />;
+const Lab = lazy(() => import('./floor'));
+const PAGES = { '/': 'home', '/cv': 'cv', '/project/comuros': 'comuros', '/project/hexapod': 'hexapod', '/project/omni-wheel-controller': 'omni', '/project/tutorbot': 'tutorbot', '/project/poultry-patrol-robot': 'poultry', '/project/helical-spring': 'spring', '/project/3dof-robotic-arm': 'arm', '/project/farm-water-pump': 'pump', '/project/home-security-system': 'security' };
+// Addresses of the earlier sites. They are parts of the home page now.
+const MOVED = { projects: 'projects', project: 'projects', research: 'research', publications: 'research', skills: 'skills', about: 'about', contact: 'contact', settings: '' };
 
-const ScrollManager = () => {
-  const { pathname, hash, key } = useLocation();
-  useLayoutEffect(() => {
-    if (pathname !== '/') {
-      finishBoot();
-      window.scrollTo(0, 0);
-      return undefined;
-    }
-    if (hash) {
-      const t = requestAnimationFrame(() => {
-        const y = hash === '#projects' && sessionStorage.getItem('home-scroll');
-        if (y) {
-          // coming back from a project: return to where the visitor was
-          sessionStorage.removeItem('home-scroll');
-          window.scrollTo({ top: +y, behavior: 'instant' });
-        } else scrollToSection(hash.slice(1));
-      });
-      return () => cancelAnimationFrame(t);
-    }
-    return undefined;
-  }, [pathname, hash, key]);
-  return null;
+const Entry = () => {
+  const { pathname } = useLocation(), path = pathname.replace(/(.)\/+$/, '$1'), [, top, sub] = path.split('/');
+  if (!PAGES[path] && top in MOVED && !(top === 'project' && sub)) return <Navigate to={MOVED[top] ? `/#${MOVED[top]}` : '/'} replace />;
+  return <Suspense fallback={null}><Lab key={path} page={PAGES[path] || 'missing'} /></Suspense>;
 };
-
-const NotFound = () => {
-  useEffect(() => { finishBoot(); }, []);
-  return (
-    <main id="main" className="module"><section className="module-head panel dark"><h1>Page not found</h1><p><Link className="btn" to="/">Go to the home page</Link></p></section></main>
-  );
-};
-
-const App = () => (
-  <Router>
-    <ScrollManager />
-    <RobotCanvas />
-    <Header />
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/project/:slug" element={<ProjectDetail />} />
-      {['projects', 'skills', 'about', 'contact', 'research'].map((id) => (
-        <Route key={id} path={`/${id}`} element={<RedirectToSection id={id} />} />
-      ))}
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-    <Footer />
-    <StatusPlate />
-  </Router>
-);
-
+const App = () => <BrowserRouter><Routes><Route path="*" element={<Entry />} /></Routes></BrowserRouter>;
 export default App;

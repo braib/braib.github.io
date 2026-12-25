@@ -3,7 +3,7 @@ export const personalInfo = {
   tagline: "Programming and building robots that can operate effectively in complex and real world applications",
   email: "bhavishraib@gmail.com",
   footerTagline: "Building robots that reason, adapt, and act.",
-  location: "IIT Gandhinagar, India",
+  location: "Pune, India",
   github: "https://github.com/braib",
   linkedin: "https://www.linkedin.com/in/bhavish-rai-b-761421231/",
   // scholar: "https://scholar.google.com/",
@@ -14,7 +14,7 @@ export const personalInfo = {
 export const about = {
 bio: `I'm a robotics engineer building intelligent systems that bridge the gap between AI research and real-world deployment. My work focuses on multi-robot coordination connecting LLM-based task planning, VLM perception, and ROS2 execution into systems that actually work on real hardware.
 
-Currently a Program Assistant at IIT Gandhinagar, where I work with platforms like Unitree Go2, TurtleBot3, and SO-101 arms. My research on CoMuRoS a hierarchical multi-robot architecture - has been published at IROS 2025 and ArXiv.
+Currently a Robotics Research Engineer at IRDPL, Pune. Before that I was a Program Assistant at IIT Gandhinagar, where I worked with platforms like Unitree Go2, TurtleBot3, and SO-101 arms. My research on CoMuRoS a hierarchical multi-robot architecture - has been published at IROS 2025 and ArXiv.
 
 I care about robots that don't just simulate well, but deploy reliably.`,
   education: [
@@ -39,10 +39,16 @@ I care about robots that don't just simulate well, but deploy reliably.`,
   ],
   experience: [
     {
+      role: "Robotics Research Engineer",
+      organization: "IRDPL",
+      location: 'Pune, Maharashtra',
+      period: "Present"
+    },
+    {
       role: "Program Assistant - I",
       organization: "IIT Gandhinagar Robotics Lab",
       location: 'Gandhinagar, Gujarat',
-      period: "June 2025 - Present"
+      period: "From June 2025"
     },
     {
       role: "Robotics Research Intern",

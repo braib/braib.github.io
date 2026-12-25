@@ -3,11 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#17191B" />
+    <meta name="theme-color" content="#e4e4e0" />
     <meta
       name="description"
-      content="Portfolio website of Bhavish Rai B — Robotics & Software Developer"
+      content="Robotics research engineer at IRDPL, Pune. Robot teams, a tutor with two arms, a farm robot and more, all to play with."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://braib.github.io/" />
+    <meta property="og:title" content="Bhavish Rai B | Robotics engineer" />
+    <meta property="og:description" content="I get teams of robots to finish the job, even when things go wrong." />
+    <meta property="og:image" content="https://braib.github.io/social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A robot lab seen from above. Small robots paint the name Bhavish Rai B on the floor." />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Bhavish Rai B | Portfolio</title>
     <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="%PUBLIC_URL%/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
@@ -17,38 +26,19 @@
       @font-face { font-family: Atkinson; src: url(%PUBLIC_URL%/fonts/atkinson.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
       @font-face { font-family: Martian; src: url(%PUBLIC_URL%/fonts/martian-mono.woff2) format('woff2'); font-weight: 400 600; font-display: swap; }
     </style>
-    <script>
-      // Full boot: home page, first visit in the session, motion allowed.
-      (function (d) {
-        window.__bootT0 = performance.now();
-        var s = null, m = null;
-        try { s = sessionStorage.getItem('bhavios-booted'); m = localStorage.getItem('bhavios-motion'); } catch (e) {}
-        var still = m ? m === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (location.pathname === '/' && !location.hash && !s && !still) d.classList.add('booting');
-        // Any input skips the boot, even before the app has loaded. The app takes over from here.
-        window.__earlySkip = function () {
-          if (window.__booted) return;
-          d.classList.remove('booting');
-          try { sessionStorage.setItem('bhavios-booted', '1'); } catch (e) {}
-        };
-        ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (n) { addEventListener(n, window.__earlySkip, { passive: true }); });
-      })(document.documentElement);
-    </script>
+    <style>
+      body { margin: 0; background: #e4e4e0; color: #15171c; }
+      .shell { position: fixed; inset: 0; display: grid; place-content: center; font: 700 18px/1.5 Atkinson, sans-serif; }
+    </style>
   </head>
 
   <body>
     <div id="root">
-      <!-- Painted before the bundle arrives, then replaced by the app with the same markup. -->
-      <button type="button" class="btn skip shell-skip">Skip</button>
-      <main class="home"><section class="hero" id="home"><div class="bg"></div><div class="hero-copy">
-        <p class="role">Robotics engineer</p>
-        <h1><span>Bhavish</span> <span>Rai B</span></h1>
-        <div class="hero-more"><p class="lede">Programming and building robots that can operate effectively in complex and real world applications</p>
-        <p><a href="mailto:bhavishraib@gmail.com">bhavishraib@gmail.com</a></p></div>
-      </div></section></main>
+      <!-- Painted before the app arrives. -->
+      <p class="shell">Bhavish Rai B</p>
     </div>
     <noscript>
-      <p>Bhavish Rai B, robotics engineer at IIT Gandhinagar. JavaScript is off, so only this summary is shown.</p>
+      <p>Bhavish Rai B, robotics research engineer at IRDPL, Pune. JavaScript is off, so only this summary is shown.</p>
       <p>
         <a href="mailto:bhavishraib@gmail.com">Email</a>,
         <a href="https://github.com/braib">GitHub</a>,
